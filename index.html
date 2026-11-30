@@ -517,13 +517,13 @@
             <p class="eyebrow">Data explorer</p>
             <h1>Investigating the spot price of AI compute.</h1>
             <p class="sub">
-              Daily public rental offers by chip type, summarized into a compact price index for valuing scarce graphics processor capacity and interpreting data-center buildout economics.
+              Saved public rental offers by chip type, summarized into a compact price index for valuing scarce graphics processor capacity and interpreting data-center buildout economics.
             </p>
             <p class="sub">
-              Current public rental prices suggest that for a large frontier model trainer with sustained demand, building or leasing dedicated data center capacity can be economically preferable to renting graphics processors at spot-market prices. The case is strongest when utilization is high, financing is available, and the organization can keep the cluster busy with training, post-training, inference, and experiments; it is weaker for short-lived or uncertain workloads because graphics processors depreciate quickly and rental prices can fall as supply expands.
+              The saved June 5, 2026 rental prices illustrate that for a large frontier model trainer with sustained demand, building or leasing dedicated data center capacity can be economically preferable to renting graphics processors at spot-market prices. The case is strongest when utilization is high, financing is available, and the organization can keep the cluster busy with training, post-training, inference, and experiments; it is weaker for short-lived or uncertain workloads because graphics processors depreciate quickly and rental prices can fall as supply expands.
             </p>
             <div class="hero-actions">
-              <span class="status-pill" id="timestamp">Loading latest snapshot...</span>
+              <span class="status-pill" id="timestamp">Snapshot: June 5, 2026, 16:36 UTC</span>
             </div>
           </div>
         </section>
@@ -533,7 +533,7 @@
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h2>Current Spot Prices</h2>
+              <h2>Saved GPU Rental Prices</h2>
               <p class="timestamp">Rentable on-demand offers with at least 90% host reliability. Multi-processor listings are normalized to price per graphics processor-hour.</p>
             </div>
             <span class="chip" id="sourceLabel">Saved Vast.ai snapshot</span>
@@ -542,7 +542,7 @@
             <strong>Table scope:</strong> this is a 100,000 full-graphics-processor AI data center model. Annual rental revenue uses Vast.ai on-demand full-processor-hour prices and 65% utilization; annual surplus subtracts Epoch's scaled annualized data-center cost stack.
           </p>
           <div class="table-wrap">
-            <table>
+            <table><caption>June 5, 2026 snapshot. USD per GPU-hour; illustrative site economics.</caption>
               <thead>
                 <tr>
                   <th>Graphics processor</th>
@@ -552,7 +552,7 @@
                   <th>Present value<br />of 10-year surplus</th>
                 </tr>
               </thead>
-              <tbody id="priceRows"></tbody>
+              <tbody id="priceRows"><tr><td class="gpu-name">B300</td><td class="price-cell">$6.00</td><td class="money-cell">$3.4B per year</td><td class="money-cell">$2.4B per year</td><td class="money-cell">$12.0B to $14.7B</td></tr><tr><td class="gpu-name">B200</td><td class="price-cell">$6.24</td><td class="money-cell">$3.6B per year</td><td class="money-cell">$2.5B per year</td><td class="money-cell">$12.7B to $15.5B</td></tr><tr><td class="gpu-name">H100 SXM</td><td class="price-cell">$2.00</td><td class="money-cell">$1.1B per year</td><td class="money-cell">$115.6M per year</td><td class="money-cell">$580.4M to $710.5M</td></tr><tr><td class="gpu-name">H100 NVL</td><td class="price-cell">$2.58</td><td class="money-cell">$1.5B per year</td><td class="money-cell">$443.0M per year</td><td class="money-cell">$2.2B to $2.7B</td></tr><tr><td class="gpu-name">A100 80GB</td><td class="price-cell">$1.07</td><td class="money-cell">$607.8M per year</td><td class="money-cell">-$415.7M per year</td><td class="money-cell">-$2.1B to -$2.6B</td></tr><tr><td class="gpu-name">A100 40GB</td><td class="price-cell">$1.07</td><td class="money-cell">$608.4M per year</td><td class="money-cell">-$415.1M per year</td><td class="money-cell">-$2.1B to -$2.6B</td></tr><tr><td class="gpu-name">RTX 5090</td><td class="price-cell">$0.96</td><td class="money-cell">$547.1M per year</td><td class="money-cell">-$476.4M per year</td><td class="money-cell">-$2.4B to -$2.9B</td></tr></tbody>
             </table>
           </div>
         </section>
@@ -565,7 +565,7 @@
             </div>
           </div>
           <div class="note">
-            <div class="note-block" id="valuationNote">Loading valuation note...</div>
+            <div class="note-block" id="valuationNote"><strong>Historical illustration, not a live quote.</strong> This page uses the saved June 5, 2026 Vast.ai snapshot. Revenue equals hourly rental price × 100,000 processors × 8,760 hours × 65% utilization. Annual surplus subtracts the same scaled annualized cost stack shown beside this note. Prices, utilization and hardware lifetimes can change; the figures are not realized investment returns.</div>
             <div class="note-block">
               <strong>Cost analogy:</strong> Epoch estimates a typical one-gigawatt AI data center at <strong>$38 billion</strong> of up-front capital expenditure, <strong>$0.9 billion</strong> of annual operating expenses, and <strong>$8.5 billion</strong> of total annualized cost.
               A 100,000-processor site at 1.2 kilowatts of information-technology power per processor is about 120 megawatts, so this page scales Epoch's annualized cost stack to about <strong>$1.0 billion per year</strong>.
@@ -577,6 +577,7 @@
             </div>
           </div>
         </section>
+        <section class="panel" aria-labelledby="data-method"><div class="note-block"><h2 id="data-method">Source, method and limitations</h2><p>By <a href="https://chiragmirani.github.io/">Chirag Mirani</a>. This is a saved snapshot, not a continuously updated price feed. Public on-demand Vast.ai offers are filtered for rentable hosts with at least 90% reliability, then normalized per full GPU-hour. The median is not a capacity-weighted index or a guaranteed executable quote.</p><p>Read the <a href="https://github.com/ChiragMirani/compute-spot-index#methodology">methodology and cost assumptions</a>, download the <a href="data/latest-public.json">dated source snapshot</a>, or explore <a href="https://chiragmirani.github.io/research/">related research</a>. Hardware replacement, price changes and site-specific costs can make realized economics very different.</p></div></section>
       </div>
     </main>
 
@@ -665,7 +666,7 @@
           const presentValueAtTenPercent = presentValue(annualAfterTotalCost, highDiscountRate, valuationYears);
           const presentValueAtFifteenPercent = presentValue(annualAfterTotalCost, lowDiscountRate, valuationYears);
           valuationNote.innerHTML = `
-            <strong>Valuation hook:</strong> at the current ${valuationGpu.gpu} median of <strong>${formatCurrency(valuationGpu.median_price)} per graphics processor-hour</strong>,
+            <strong>Valuation hook:</strong> at the saved ${valuationGpu.gpu} median of <strong>${formatCurrency(valuationGpu.median_price)} per graphics processor-hour</strong>,
             a 100,000 graphics processor data center has rental-market revenue of about <strong>${formatCompactMoney(annualGross100k)} per year</strong>.
             Epoch's annualized cost stack scales to about <strong>${formatCompactMoney(annualTotalCost)} per year</strong> for this 120 megawatt proxy, including <strong>${formatCompactMoney(annualizedCapitalCost)}</strong> of annualized capital cost and <strong>${formatCompactMoney(annualOperatingCost)}</strong> of operating cost.
             After deducting those costs, annual surplus is about <strong>${formatCompactMoney(annualAfterTotalCost)} per year</strong>.
